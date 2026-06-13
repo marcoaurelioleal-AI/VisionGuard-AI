@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 from datetime import datetime
+import os
 from pathlib import Path
 from typing import Any
 
 import requests
 import streamlit as st
 
-API_BASE_URL = "http://127.0.0.1:8001"
+API_BASE_URL = os.getenv("VISIONGUARD_API_BASE_URL", "http://127.0.0.1:8010")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REQUEST_TIMEOUT_SECONDS = 120
 MAX_HISTORY_ITEMS = 5
@@ -534,7 +535,7 @@ def render_sidebar() -> tuple[Any | None, str, bool]:
             st.number_input(
                 "scale_factor",
                 min_value=1.01,
-                value=1.1,
+                value=1.08,
                 step=0.05,
                 key="scale_factor",
                 help="Controla a escala usada pelo detector de faces Haar Cascade.",
@@ -550,7 +551,7 @@ def render_sidebar() -> tuple[Any | None, str, bool]:
             st.number_input(
                 "min_size",
                 min_value=20,
-                value=30,
+                value=40,
                 step=1,
                 key="min_size",
                 help="Tamanho mínimo da face, em pixels.",

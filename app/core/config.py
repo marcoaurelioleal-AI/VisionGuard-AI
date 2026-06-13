@@ -3,9 +3,10 @@ from pathlib import Path
 from pydantic import BaseModel
 
 DEFAULT_CONFIDENCE_THRESHOLD = 0.40
-DEFAULT_FACE_SCALE_FACTOR = 1.1
+DEFAULT_FACE_SCALE_FACTOR = 1.08
 DEFAULT_FACE_MIN_NEIGHBORS = 5
-DEFAULT_FACE_MIN_SIZE = 30
+DEFAULT_FACE_MIN_SIZE = 40
+DEFAULT_FACE_MIN_RELATIVE_SIZE = 0.07
 YOLO_MODEL_NAME = "yolo11n.pt"
 YOLO_IMAGE_SIZE = 1280
 MAX_UPLOAD_SIZE_MB = 10
@@ -35,6 +36,7 @@ class Settings(BaseModel):
     default_face_scale_factor: float = DEFAULT_FACE_SCALE_FACTOR
     default_face_min_neighbors: int = DEFAULT_FACE_MIN_NEIGHBORS
     default_face_min_size: int = DEFAULT_FACE_MIN_SIZE
+    default_face_min_relative_size: float = DEFAULT_FACE_MIN_RELATIVE_SIZE
     rate_limit_max_requests: int = RATE_LIMIT_MAX_REQUESTS
     rate_limit_window_seconds: int = RATE_LIMIT_WINDOW_SECONDS
 

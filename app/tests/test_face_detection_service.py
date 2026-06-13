@@ -15,12 +15,16 @@ class FakeCascade:
         scaleFactor: float,
         minNeighbors: int,
         minSize: tuple[int, int],
+        flags: int = 0,
     ) -> list[tuple[int, int, int, int]]:
         self.received_scale_factor = scaleFactor
         self.received_min_neighbors = minNeighbors
         self.received_min_size = minSize
 
         return [(10, 20, 100, 120)]
+
+    def empty(self) -> bool:
+        return False
 
 
 def test_face_detection_passes_query_parameters_to_haar_cascade() -> None:
@@ -43,3 +47,15 @@ def test_face_detection_passes_query_parameters_to_haar_cascade() -> None:
     assert faces[0].y == 20
     assert faces[0].width == 100
     assert faces[0].height == 120
+
+
+def test_face_detection_merges_overlapping_faces() -> None:
+    faces = FaceDetectionService.merge_overlapping_faces(
+        [
+            (10, 20, 100, 100),
+            (14, 24, 98, 98),
+            (200, 220, 90, 90),
+        ]
+    )
+
+    assert faces == [(10, 20, 100, 100), (200, 220, 90, 90)]

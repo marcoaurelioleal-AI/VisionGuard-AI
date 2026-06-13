@@ -312,16 +312,18 @@ Detecta faces usando OpenCV Haar Cascade.
 
 Parâmetros opcionais:
 
-- `scale_factor`: deve ser maior que `1.0`. Padrão: `1.1`.
+- `scale_factor`: deve ser maior que `1.0`. Padrão: `1.08`.
 - `min_neighbors`: deve ser maior ou igual a `1`. Padrão: `5`.
-- `min_size`: deve ser maior ou igual a `20`. Padrão: `30`.
+- `min_size`: deve ser maior ou igual a `20`. Padrão: `40`.
 
 Exemplo:
 
 ```bash
-curl -X POST "http://127.0.0.1:8001/detect/faces?scale_factor=1.1&min_neighbors=5&min_size=30" ^
+curl -X POST "http://127.0.0.1:8001/detect/faces?scale_factor=1.08&min_neighbors=5&min_size=40" ^
   -F "file=@sample_images/person.jpg"
 ```
+
+Observação: o detector de faces usa Haar Cascade com pré-processamento em grayscale, equalização de contraste, duas cascades frontais e remoção de caixas duplicadas/sobrepostas. Em imagens grandes, a API também aplica um tamanho mínimo proporcional para reduzir falsos positivos pequenos no fundo da cena.
 
 ### POST /detect/faces/annotated
 
