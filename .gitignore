@@ -23,3 +23,11 @@ data/
 .idea/
 .vscode/
 *.log
+
+# Configurações locais e credenciais
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

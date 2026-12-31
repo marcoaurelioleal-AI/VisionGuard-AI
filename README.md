@@ -1,10 +1,12 @@
 # VisionGuard API
 
-VisionGuard API é um projeto de visão computacional em Python com backend FastAPI, frontend Streamlit e banco de dados SQLite simples. A aplicação detecta faces e objetos em imagens enviadas pelo usuário, retorna respostas JSON estruturadas, gera imagens anotadas, cria insights visuais com IA e salva o histórico das análises.
+Envie uma imagem pela interface Streamlit ou pela API FastAPI para detectar objetos e rostos. Compare a imagem anotada com a original e consulte as análises anteriores no histórico local em SQLite.
 
-## Problema Que Resolve
+[Como instalar](#como-instalar) · [Segurança](#segurança) · [Telas](#telas) · [Endpoints](#endpoints)
 
-Muitos projetos iniciais de IA ficam presos em notebooks. O VisionGuard transforma modelos de visão computacional em uma aplicação utilizável por pessoas comuns, com API, interface web, persistência em banco e uma experiência visual profissional para portfólio.
+## Aplicação
+
+Use a API para integrar a detecção a outro sistema ou a interface web para avaliar uma imagem sem escrever código.
 
 ## Tecnologias Utilizadas
 
@@ -24,7 +26,7 @@ Muitos projetos iniciais de IA ficam presos em notebooks. O VisionGuard transfor
 ## Estrutura Do Projeto
 
 ```text
-visionguard-api/
+VisionGuard-AI/
 |-- app/
 |   |-- main.py
 |   |-- api/
@@ -58,12 +60,13 @@ visionguard-api/
 `-- README.md
 ```
 
-## Como Instalar
+## Como instalar
 
-Abra a pasta do projeto:
+Clone o projeto e entre na pasta.
 
 ```bash
-cd E:\visionguard-api
+git clone https://github.com/marcoaurelioleal-AI/VisionGuard-AI.git
+cd VisionGuard-AI
 ```
 
 Crie e ative o ambiente virtual:
@@ -136,13 +139,6 @@ Fluxo da interface:
 - Clique em `Analisar imagem`.
 - Veja métricas, insight resumido, imagem original, imagem anotada quando existir e detalhes técnicos dentro de um expander.
 
-Screenshots da interface:
-
-![Tela inicial do VisionGuard AI](docs/images/visionguard-home.png)
-
-![Detecção de objetos com imagem anotada](docs/images/visionguard-object-detection.png)
-
-![Detecção de faces com imagem anotada](docs/images/visionguard-face-detection.png)
 
 ## Experiência Do Frontend
 
@@ -270,7 +266,7 @@ data/visionguard.db
 
 Cada análise salva contém nome do arquivo, resumo, nível de atenção, contexto detectado, recomendações, totais, confiança média, caminho da imagem anotada e data de criação.
 
-## Prints
+## Telas
 
 ### Tela Inicial
 
@@ -285,6 +281,8 @@ Cada análise salva contém nome do arquivo, resumo, nível de atenção, contex
 ![Resultado de detecção de faces](docs/images/visionguard-face-detection.png)
 
 ## Endpoints
+
+Para reproduzir os exemplos, coloque imagens autorizadas em `sample_images/` com os nomes `person.jpg` e `street.jpg` ou ajuste os caminhos dos comandos. Para testes locais, evite imagens pessoais.
 
 ### GET /
 
